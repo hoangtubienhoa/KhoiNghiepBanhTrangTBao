@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Một Bịch Nha! — Tiệm bánh tráng trộn nhỏ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- ==================== SPLASH OVERLAY ==================== -->
+    <section id="splash-screen" class="screen active splash-screen">
+      <div class="splash-content">
+        <div class="hero-bowl-float" id="splash-art"></div>
+        <h1 class="brand-title">Một Bịch Nha!</h1>
+        <p class="brand-subtitle">Tiệm bánh tráng trộn nhỏ</p>
+        <button id="btn-enter-shop" class="btn-cta btn-pulse" type="button">
+          Nhấn để vào tiệm 🥣
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== LOBBY SCREEN ==================== -->
+    <section id="lobby-screen" class="screen lobby-screen">
+      <header class="top-bar">
+        <button class="icon-btn" id="btn-open-settings" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
+        <div class="top-bar-center">
+          <div class="top-title">Một Bịch Nha! 🥣</div>
+          <div class="top-sub">Tiệm bánh tráng trộn nhỏ</div>
+        </div>
+        <div class="money-pill" id="lobby-money">100k</div>
+      </header>
+
+      <main class="lobby-body scroll-area">
+        <div class="card hero-card">
+          <div class="hero-art-wrap" id="lobby-art"></div>
+          <h2 class="hero-heading">Một Bịch Nha!</h2>
+          <p class="hero-status" id="lobby-day-status">Ngày 1 • Sẵn sàng mở quầy</p>
+          <div class="server-clock" id="server-clock">🕒 Giờ server: --:--:-- • GMT+7</div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-pill">
+            <span class="stat-label">Ngày</span>
+            <span class="stat-val" id="lobby-stat-day">1</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Tiền</span>
+            <span class="stat-val text-green" id="lobby-stat-money">100k</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Đăng nhập</span>
+            <span class="stat-val" id="lobby-stat-streak">🔥 1 ngày</span>
+          </div>
+        </div>
+
+        <button class="card level-card clickable-card" id="btn-open-level" type="button">
+          <div class="level-top">
+            <span class="level-badge" id="lobby-level-badge">LV. 1</span>
+            <span class="level-title" id="lobby-level-title">Xe đẩy mới mở</span>
+            <span class="level-exp-text" id="lobby-exp-text">0 / 220 EXP</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill pink-fill" id="lobby-exp-bar" style="width: 0%"></div>
+          </div>
+        </button>
+
+        <div class="card event-card">
+          <div class="event-row">
+            <span class="event-icon">🌸</span>
+            <div class="event-info">
+              <div class="event-name">Sự kiện Giờ Tan Trường <span class="tag-pill" id="event-progress-tag">0/15</span></div>
+              <div class="event-desc">Mở khóa sau khi bán đủ 15 ngày liên tiếp nhé!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card changelog-card clickable-card" id="btn-open-changelog">
+          <div class="changelog-head">
+            <span class="badge-new">✨ Mới nhất v1.0.0</span>
+            <span class="link-arrow">Xem lịch sử cập nhật ›</span>
+          </div>
+          <ul class="mini-list">
+            <li>Ra mắt quầy bánh tráng trộn &amp; xe trà tắc vỉa hè.</li>
+            <li>Thêm hiệu ứng bóp sốt nhấn giữ &amp; nút <strong>Trộn đều</strong> siêu đã tay.</li>
+            <li>Lưu tự động trên trình duyệt, chơi tiếp bất cứ lúc nào!</li>
+          </ul>
+        </div>
+
+        <div class="utility-row">
+          <button class="btn-ghost-danger" id="btn-reset-game" type="button">🗑 Chơi lại từ đầu</button>
+          <button class="btn-ghost" id="btn-open-tutorial-lobby" type="button">📖 Hướng dẫn</button>
+        </div>
+      </main>
+
+      <footer class="bottom-cta-dock">
+        <button class="btn-cta full-width" id="btn-start-day-flow" type="button">Bắt đầu chơi →</button>
+      </footer>
+    </section>
+
+    <!-- ==================== MORNING BRIEFING ==================== -->
+    <section id="briefing-screen" class="screen briefing-screen">
+      <header class="top-bar">
+        <button class="icon-btn" id="btn-briefing-back" title="Về sảnh" aria-label="Về sảnh">⏸</button>
+        <div class="top-bar-center">
+          <div class="top-title" id="briefing-top-title">Ngày 1 · Chào ngày mới</div>
+        </div>
+        <div class="money-pill" id="briefing-money">100k</div>
+      </header>
+
+      <main class="briefing-body">
+        <div class="card briefing-card">
+          <div class="briefing-shop-icon">🛒</div>
+          <h2 class="briefing-title" id="briefing-greeting">Chào ngày mới!</h2>
+          <p class="briefing-sub" id="briefing-sub">Dọn đồ nghề chuẩn bị mở quầy bánh tráng trộn nha!</p>
+
+          <div class="briefing-info-box">
+            <div class="info-line">
+              <span>Lượng khách dự kiến</span>
+              <strong id="briefing-customers">👥 4 khách</strong>
+            </div>
+            <div class="info-line">
+              <span>Thời tiết hôm nay</span>
+              <strong id="briefing-weather">☀️ Nắng nhẹ</strong>
+            </div>
+            <div class="info-line">
+              <span>Chi phí điện nước / ngày</span>
+              <strong class="text-red" id="briefing-overhead">-15k</strong>
+            </div>
+          </div>
+
+          <div class="briefing-tip" id="briefing-tip">
+            💡 Mẹo: Kiểm tra khay nguyên liệu trước khi mở cửa để khỏi hết giữa chừng nha!
+          </div>
+
+          <button class="btn-cta full-width" id="btn-go-prep" type="button">
+            Chuẩn bị nguyên liệu →
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== MAIN WORKSTATION (PREP + SERVICE) ==================== -->
+    <section id="game-screen" class="screen game-screen">
+      <header class="top-bar game-top-bar">
+        <button class="icon-btn sm" id="btn-pause" title="Tạm dừng" aria-label="Tạm dừng">⏸</button>
+        <div class="top-bar-center">
+          <div class="top-title sm-text" id="game-status-line">Ngày 1 · 👥 4 khách hôm nay</div>
+          <div class="money-row-inline">
+            <span class="money-pill sm" id="game-money">100k</span>
+            <span class="streak-pill" id="game-streak">🔥 0 liên tiếp</span>
+          </div>
+        </div>
+        <button class="rating-pill" id="btn-open-ratings" title="Xem đánh giá tiệm" type="button">
+          <span class="rating-stars">★</span>
+          <span id="game-rating-val">--</span>
+        </button>
+      </header>
+
+      <!-- Customer Queue Strip (visible in service phase) -->
+      <div class="queue-strip hidden" id="queue-strip"></div>
+
+      <!-- Sky / Counter Banner -->
+      <div class="counter-banner" id="counter-banner">
+        <div class="banner-scenery" id="banner-scenery"></div>
+        <div class="banner-content">
+          <div class="customer-portrait-wrap" id="active-portrait"></div>
+          <div class="dialogue-bubble" id="dialogue-bubble">
+            <div class="dialogue-head">
+              <span class="dialogue-tag" id="dialogue-tag">Chuẩn bị quầy</span>
+              <span class="patience-text hidden" id="patience-text">100s</span>
+            </div>
+            <div class="dialogue-order-name hidden" id="dialogue-order-name"></div>
+            <p class="dialogue-quote" id="dialogue-quote">
+              Bấm vào từng khay nguyên liệu để nhập thêm hoặc mở khóa topping mới nha!
+            </p>
+            <div class="order-hints hidden" id="order-hints"></div>
+            <div class="patience-track hidden" id="patience-track">
+              <div class="patience-fill" id="patience-fill" style="width:100%"></div>
+            </div>
+          </div>
+          <button class="recipe-book-btn" id="btn-open-recipes" type="button" title="Sổ công thức">
+            <span class="book-icon" id="recipe-book-icon">📖</span>
+            <span class="book-label">Công thức</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating Guide Tip (Day 1) -->
+      <div class="guide-banner hidden" id="guide-banner">
+        <span class="guide-badge">💡 HƯỚNG DẪN</span>
+        <span id="guide-text"></span>
+      </div>
+
+      <!-- Dual Station Horizontal Slider -->
+      <div class="station-viewport">
+        <div class="station-track" id="station-track">
+          <!-- STATION 1: BÁNH TRÁNG TRỘN -->
+          <div class="station-panel" id="station-food">
+            <div class="prep-area">
+              <div class="prep-surface" id="bowl-surface">
+                <div class="mixing-bowl-wrap">
+                  <div class="mixing-bowl" id="mixing-bowl">
+                    <div class="bowl-rim">
+                      <div class="bowl-inner" id="bowl-contents">
+                        <span class="bowl-placeholder" id="bowl-placeholder">Bấm <strong>Bánh tráng</strong> trước nha!</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bowl-actions">
+                    <button class="btn-mini btn-mix" id="btn-mix-bowl" type="button" disabled>
+                      🥢 Trộn đều
+                    </button>
+                    <button class="btn-mini btn-clear" id="btn-clear-bowl" type="button" title="Bỏ làm lại">
+                      🗑 Bỏ
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Red Serving Tray showing current order ready status -->
+                <div class="serve-tray" id="food-serve-tray">
+                  <div class="tray-label">Khay giao</div>
+                  <div class="tray-preview" id="food-tray-preview">
+                    <span class="tray-empty">Trống</span>
+                  </div>
+                </div>
+              </div>
+
+              <button class="station-switch-tab right" id="btn-to-drink" type="button">
+                <span>Đồ uống</span>
+                <span class="switch-arrow">›</span>
+                <span class="switch-badge hidden" id="drink-order-badge">!</span>
+              </button>
+            </div>
+
+            <!-- Sauce Squeeze Bottles (press & hold) -->
+            <div class="sauces-bar" id="sauces-bar"></div>
+
+            <!-- Stainless Steel Ingredient Pans Grid -->
+            <div class="ingredients-grid" id="ingredients-grid"></div>
+          </div>
+
+          <!-- STATION 2: ĐỒ UỐNG (TRÀ TẮC) -->
+          <div class="station-panel" id="station-drink">
+            <div class="prep-area drink-prep-area">
+              <button class="station-switch-tab left" id="btn-to-food" type="button">
+                <span class="switch-arrow">‹</span>
+                <span>Bánh tráng</span>
+              </button>
+
+              <div class="drink-workspace" id="drink-workspace">
+                <div class="drink-tray-box">
+                  <div class="serve-tray drink-red-tray" id="drink-red-tray">
+                    <div class="tray-label">Khay đặt cốc</div>
+                    <div class="cup-stage" id="cup-stage">
+                      <span class="tray-empty">Bấm <strong>Cốc</strong> để bắt đầu</span>
+                    </div>
+                  </div>
+                  <button class="btn-mini btn-clear" id="btn-clear-drink" type="button">🗑 Đổ bỏ</button>
+                </div>
+
+                <div class="drink-basics">
+                  <button class="drink-basic-btn" id="btn-add-cup" type="button">
+                    <span class="db-emoji">🥤</span>
+                    <span class="db-name">Cốc</span>
+                    <span class="db-tag">Miễn phí</span>
+                  </button>
+                  <button class="drink-basic-btn" id="btn-add-ice" type="button">
+                    <span class="db-emoji">🧊</span>
+                    <span class="db-name">Đá</span>
+                    <span class="db-tag">Miễn phí</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tea Dispensers (press & hold) -->
+            <div class="staff-status-bar hidden" id="staff-status-bar">
+              <span id="staff-status-icon">🧑‍🍳</span>
+              <div class="staff-status-info">
+                <div class="staff-status-text" id="staff-status-text">Nhân viên đang sẵn sàng...</div>
+                <div class="progress-track thin"><div class="progress-fill green-fill" id="staff-progress-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <div class="station-sub-label">Bình trà (nhấn giữ để rót)</div>
+            <div class="dispensers-bar" id="dispensers-bar"></div>
+
+            <!-- Sweetness & Lid -->
+            <div class="drink-options-row">
+              <div class="sugar-group" id="sugar-group"></div>
+              <button class="btn-mini btn-mix" id="btn-seal-drink" type="button" disabled>🤝 Lắc &amp; đậy nắp</button>
+            </div>
+
+            <!-- Drink Toppings -->
+            <div class="station-sub-label">Topping đồ uống (tối đa 1 loại)</div>
+            <div class="drink-toppings-grid" id="drink-toppings-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fixed Bottom Dock -->
+      <footer class="game-bottom-dock">
+        <div class="dock-exp-row">
+          <span class="dock-lv-badge" id="dock-lv-badge">LV.1</span>
+          <div class="progress-track thin">
+            <div class="progress-fill pink-fill" id="dock-exp-bar" style="width: 0%"></div>
+          </div>
+          <span class="dock-exp-text" id="dock-exp-text">0/220</span>
+        </div>
+
+        <nav class="dock-nav">
+          <button class="dock-tab" data-modal="missions-modal" type="button">
+            <span>📋</span><span>Nhiệm vụ</span>
+            <span class="notif-dot hidden" id="dot-missions"></span>
+          </button>
+          <button class="dock-tab" data-modal="upgrades-modal" type="button">
+            <span>⬆️</span><span>Nâng cấp</span>
+          </button>
+          <button class="dock-tab" data-modal="decor-modal" type="button">
+            <span>🎨</span><span>Trang trí</span>
+          </button>
+          <button class="dock-tab" data-modal="manage-modal" type="button">
+            <span>🗂️</span><span>Quản lý</span>
+          </button>
+        </nav>
+
+        <button class="btn-cta full-width" id="btn-primary-action" type="button">
+          Mở cửa ngày 1 🥣
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== END-OF-DAY SUMMARY ==================== -->
+    <section id="summary-screen" class="screen summary-screen">
+      <header class="top-bar">
+        <button class="icon-btn sm" id="btn-summary-lobby" title="Về sảnh" type="button">🏠</button>
+        <div class="top-bar-center">
+          <div class="top-title" id="summary-top-title">Ngày 1 · Đã đóng cửa</div>
+        </div>
+        <div class="money-pill" id="summary-money-top">100k</div>
+      </header>
+
+      <main class="summary-body scroll-area">
+        <div class="receipt-card">
+          <div class="receipt-head">
+            <span class="receipt-icon">🧾</span>
+            <h2 id="summary-heading">Tổng kết ngày 1</h2>
+            <p class="receipt-sub">Chốt sổ trước khi nghỉ nha!</p>
+          </div>
+
+          <div class="receipt-lines" id="summary-lines"></div>
+
+          <div class="summary-reviews-box" id="summary-reviews-box">
+            <div class="sr-head">
+              <strong>💬 Đánh giá khách hôm nay</strong>
+              <span class="tag-pill" id="sr-count">0 lượt</span>
+            </div>
+            <div class="sr-list" id="sr-list"></div>
+          </div>
+
+          <button class="btn-cta full-width" id="btn-next-day" type="button">
+            Sang ngày mới →
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- Generic Cute Popup (Restock / Unlock / Confirm) -->
+    <div class="modal-overlay hidden" id="cute-popup-overlay">
+      <div class="modal-card cute-popup">
+        <div class="popup-emoji" id="popup-emoji">📦</div>
+        <h3 id="popup-title">Xác nhận</h3>
+        <p id="popup-desc"></p>
+        <div class="popup-actions" id="popup-actions"></div>
+      </div>
+    </div>
+
+    <!-- Reply Review Modal -->
+    <div class="modal-overlay hidden" id="reply-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>💬 Trả lời đánh giá</h3>
+          <button class="modal-close" data-close="reply-modal" type="button">✕</button>
+        </div>
+        <div class="modal-body" id="reply-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div class="modal-overlay hidden" id="event-modal">
+      <div class="modal-card cute-popup event-popup-card">
+        <span class="event-popup-badge" id="event-popup-badge">⚡ SỰ KIỆN ĐẶC BIỆT</span>
+        <div class="popup-emoji" id="event-popup-emoji">🏃</div>
+        <h3 id="event-popup-title">Sự kiện!</h3>
+        <p id="event-popup-desc"></p>
+        <div class="popup-actions vertical" id="event-popup-actions"></div>
+      </div>
+    </div>
+
+    <!-- Recipe Book Modal -->
+    <div class="modal-overlay hidden" id="recipes-modal">
+      <div class="modal-card modal-tall">
+        <div class="modal-header">
+          <h3>📖 Sổ công thức</h3>
+          <button class="modal-close" data-close="recipes-modal" type="button">✕</button>
+        </div>
+        <div class="modal-tabs">
+          <button class="tab-btn active" data-recipe-tab="food" type="button">🥣 Bánh tráng</button>
+          <button class="tab-btn" data-recipe-tab="drink" type="button">🥤 Đồ uống</button>
+        </div>
+        <div class="modal-body scroll-area" id="recipes-list"></div>
+      </div>
+    </div>
+
+    <!-- Ratings Modal -->
+    <div class="modal-overlay hidden" id="ratings-modal">
+      <div class="modal-card modal-tall">
+        <div class="modal-header">
+          <h3>⭐ Đánh giá tiệm</h3>
+          <button class="modal-close" data-close="ratings-modal" type="button">✕</button>
+        </div>
+        <div class="modal-body scroll-area" id="ratings-body"></div>
+      </div>
+    </div>
+
+    <!-- Missions Modal -->
+    <div class="modal-overlay hidden" id="missions-modal">
+      <div class="modal-card modal-tall">
+        <div class="modal-header">
+          <h3>📋 Nhiệm vụ</h3>
+          <button class="modal-close" data-close="missions-modal" type="button">✕</button>
+        </div>
+        <div class="modal-body scroll-area" id="missions-body"></div>
+      </div>
+    </div>
+
+    <!-- Upgrades Modal -->
+    <div class="modal-overlay hidden" id="upgrades-modal">
+      <div class="modal-card modal-tall">
+        <div class="modal-header">
+          <h3>⬆️ Nâng cấp tiệm</h3>
+          <button class="modal-close" data-close="upgrades-modal" type="button">✕</button>
+        </div>
+        <div class="modal-tabs">
+          <button class="tab-btn active" data-upgrade-tab="shop" type="button">🏪 Quầy quán</button>
+          <button class="tab-btn" data-upgrade-tab="staff" type="button">🧑‍🍳 Nhân viên</button>
+        </div>
+        <div class="modal-body scroll-area" id="upgrades-body"></div>
+      </div>
+    </div>
+
+    <!-- Decor Modal -->
+    <div class="modal-overlay hidden" id="decor-modal">
+      <div class="modal-card modal-tall">
+        <div class="modal-header">
+          <h3>🎨 Trang trí quầy</h3>
+          <button class="modal-close" data-close="decor-modal" type="button">✕</button>
+        </div>
+        <div class="modal-body scroll-area" id="decor-body"></div>
+      </div>
+    </div>
+
+    <!-- Management Modal -->
+    <div class="modal-overlay hidden" id="manage-modal">
+      <div class="modal-card modal-tall">
+        <div class="modal-header">
+          <h3>🗂️ Quản lý</h3>
+          <button class="modal-close" data-close="manage-modal" type="button">✕</button>
+        </div>
+        <div class="modal-tabs">
+          <button class="tab-btn active" data-manage-tab="finance" type="button">📊 Doanh thu</button>
+          <button class="tab-btn" data-manage-tab="achievements" type="button">🏆 Thành tựu</button>
+        </div>
+        <div class="modal-body scroll-area" id="manage-body"></div>
+      </div>
+    </div>
+
+    <!-- Level Modal -->
+    <div class="modal-overlay hidden" id="level-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>🏅 Level tiệm</h3>
+          <button class="modal-close" data-close="level-modal" type="button">✕</button>
+        </div>
+        <div class="modal-body" id="level-body"></div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay hidden" id="settings-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>⚙️ Cài đặt</h3>
+          <button class="modal-close" data-close="settings-modal" type="button">✕</button>
+        </div>
+        <div class="modal-body settings-list">
+          <div class="setting-row">
+            <span>🎵 Nhạc nền</span>
+            <button class="toggle-pill" id="btn-toggle-bgm" type="button">BẬT</button>
+          </div>
+          <div class="setting-row">
+            <span>🔊 Hiệu ứng âm thanh</span>
+            <button class="toggle-pill" id="btn-toggle-sound" type="button">BẬT</button>
+          </div>
+          <div class="setting-row">
+            <span>📖 Hướng dẫn chơi</span>
+            <button class="btn-mini" id="btn-open-tutorial-settings" type="button">Xem lại</button>
+          </div>
+          <div class="setting-row">
+            <span>🌐 Ngôn ngữ</span>
+            <span class="tag-pill">Tiếng Việt</span>
+          </div>
+          <div class="setting-row">
+            <span>📦 Phiên bản</span>
+            <span class="tag-pill">v1.0.0</span>
+          </div>
+          <div class="credit-box">
+            <strong>Một Bịch Nha!</strong> — Game mô phỏng chủ tiệm bánh tráng trộn vỉa hè ấm áp, lấy cảm hứng từ phong cách <em>Một Ổ Nha!</em>.
+          </div>
+          <button class="btn-cta full-width" data-close="settings-modal" type="button">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Changelog Modal -->
+    <div class="modal-overlay hidden" id="changelog-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>📜 Lịch sử cập nhật</h3>
+          <button class="modal-close" data-close="changelog-modal" type="button">✕</button>
+        </div>
+        <div class="modal-body scroll-area">
+          <div class="changelog-entry">
+            <div class="cl-ver">v1.0.0 · Mới nhất</div>
+            <ul>
+              <li>Toàn bộ giao diện tiệm bánh tráng trộn 2 trạm: <strong>Bánh tráng</strong> &amp; <strong>Đồ uống</strong>.</li>
+              <li>12 nguyên liệu &amp; 4 loại nước sốt nhấn giữ cực đã tay.</li>
+              <li>Nút <strong>Trộn đều</strong> có hoạt ảnh xóc thau bánh tráng.</li>
+              <li>Đầy đủ Sổ công thức, Nhiệm vụ, Nâng cấp, Trang trí, Doanh thu &amp; Thành tựu.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div class="modal-overlay hidden" id="pause-modal">
+      <div class="modal-card cute-popup">
+        <div class="popup-emoji">⏸</div>
+        <h3>Tạm dừng</h3>
+        <p>Khách đang tạm ngừng chờ. Bạn muốn làm gì tiếp?</p>
+        <div class="popup-actions vertical">
+          <button class="btn-cta full-width" id="btn-resume-game" type="button">Tiếp tục bán hàng</button>
+          <button class="btn-ghost full-width" id="btn-pause-to-lobby" type="button">Lưu &amp; Về sảnh</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div class="modal-overlay hidden" id="tutorial-modal">
+      <div class="modal-card tutorial-card">
+        <div class="modal-header">
+          <h3 id="tut-step-title">Hướng dẫn</h3>
+          <button class="modal-close" data-close="tutorial-modal" type="button">✕</button>
+        </div>
+        <div class="tut-body">
+          <div class="tut-emoji" id="tut-emoji">🥣</div>
+          <h4 id="tut-heading"></h4>
+          <p id="tut-desc"></p>
+          <div class="tut-dots" id="tut-dots"></div>
+        </div>
+        <div class="tut-actions">
+          <button class="btn-ghost" id="btn-tut-prev" type="button">← Trước</button>
+          <button class="btn-cta" id="btn-tut-next" type="button">Tiếp →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
